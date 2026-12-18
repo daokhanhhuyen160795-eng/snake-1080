@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rắn Săn Mồi - Nokia 1080</title>
+  <style>
+    :root {
+      --bg-dark: #151922;
+      --bg-accent: #222938;
+      --phone-body: #252830;
+      --phone-body-dark: #17191f;
+      --phone-body-light: #353945;
+      --phone-trim: #4b5162;
+      --key-bg: #1e2128;
+      --key-top: #2c303b;
+      --key-text: #e8ecf4;
+      --key-sub: #8f98ab;
+
+      /* Classic Nokia Green LCD (default) */
+      --lcd-bg: #97b55b;
+      --lcd-bg-glow: #a6c468;
+      --lcd-pixel-off: rgba(24, 38, 16, 0.085);
+      --lcd-ink: #1b2814;
+      --lcd-ink-soft: rgba(27, 40, 20, 0.45);
+      --lcd-shadow: rgba(151, 181, 91, 0.35);
+    }
+
+    body.lcd-ice {
+      /* Nokia 1280 / 1080 Ice-White Backlight LCD */
+      --lcd-bg: #cfe0dc;
+      --lcd-bg-glow: #dfeeea;
+      --lcd-pixel-off: rgba(18, 30, 36, 0.08);
+      --lcd-ink: #131f26;
+      --lcd-ink-soft: rgba(19, 31, 38, 0.45);
+      --lcd-shadow: rgba(207, 224, 220, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 20%, #2a3245 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #1c2433 0%, transparent 45%),
+        linear-gradient(145deg, #10131a 0%, #191f2b 55%, #11151d 100%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #e6ebf5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      padding: 16px;
+      width: 100%;
+      max-width: 960px;
+    }
+
+    /* ================= NOKIA 1080 PHONE SHELL ================= */
+    .phone-scaler {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+    }
+
+    .phone {
+      position: relative;
+      width: 312px;
+      padding: 18px 18px 22px;
+      border-radius: 36px 36px 46px 46px;
+      background: linear-gradient(160deg, var(--phone-body-light) 0%, var(--phone-body) 22%, var(--phone-body-dark) 100%);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.65),
+        0 6px 18px rgba(0, 0, 0, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.16),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.7),
+        inset 2px 0 3px rgba(255, 255, 255, 0.06),
+        inset -2px 0 3px rgba(0, 0, 0, 0.45);
+      border: 2px solid #3a404f;
+    }
+
+    /* Subtle side metallic stripe like classic Nokia brick phones */
+    .phone::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 31px 31px 41px 41px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    /* Earpiece speaker */
+    .earpiece-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .earpiece {
+      width: 58px;
+      height: 8px;
+      border-radius: 999px;
+      background: #0e1015;
+      box-shadow:
+        inset 0 2px 3px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      padding: 0 8px;
+    }
+
+    .earpiece span {
+      width: 5px;
+      height: 2px;
+      border-radius: 1px;
+      background: #2f3440;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      letter-spacing: 2.5px;
+    }
+
+    .brand-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #c5cddc;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+      font-family: "Arial Black", "Segoe UI", sans-serif;
+    }
+
+    .brand-model {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7c8599;
+      letter-spacing: 1px;
+    }
+
+    /* ================= LCD SCREEN BEZEL ================= */
+    .screen-bezel {
+      background: linear-gradient(180deg, #12141a 0%, #1d2029 100%);
+      padding: 11px 11px 12px;
+      border-radius: 16px 16px 18px 18px;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid #353b4a;
+      margin-bottom: 14px;
+    }
+
+    .lcd {
+      position: relative;
+      width: 250px;
+      height: 204px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 42%, var(--lcd-bg-glow) 0%, var(--lcd-bg) 100%);
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.35),
+        inset 0 0 18px rgba(0, 0, 0, 0.12),
+        0 0 16px var(--lcd-shadow);
+      color: var(--lcd-ink);
+      font-family: "Consolas", "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Subtle LCD dot-matrix pixel grid overlay */
+    .lcd::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+      background-size: 2px 2px;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* LCD Header Bar */
+    .lcd-header {
+      height: 24px;
+      padding: 0 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--lcd-ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .lcd-header-left, .lcd-header-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .creator-tag {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: -0.15px;
+      white-space: nowrap;
+      padding-left: 4px;
+      border-left: 1px solid var(--lcd-ink-soft);
+      line-height: 1;
+    }
+
+    .lcd-header-right {
+      font-size: 10px;
+    }
+
+    .bonus-hud {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .bonus-hud.active {
+      display: inline-flex;
+    }
+
+    .bonus-bar-outer {
+      width: 44px;
+      height: 7px;
+      border: 1.5px solid var(--lcd-ink);
+      padding: 1px;
+      display: flex;
+    }
+
+    .bonus-bar-inner {
+      height: 100%;
+      width: 100%;
+      background: var(--lcd-ink);
+    }
+
+    /* Signal & Battery Icons */
+    .sig-icon {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 10px;
+    }
+
+    .sig-icon i {
+      display: block;
+      width: 2px;
+      background: var(--lcd-ink);
+    }
+
+    .bat-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+    }
+
+    .bat-body {
+      width: 15px;
+      height: 8px;
+      border: 1.5px solid var(--lcd-ink);
+      padding: 1px;
+      display: flex;
+      gap: 1px;
+    }
+
+    .bat-body i {
+      flex: 1;
+      background: var(--lcd-ink);
+    }
+
+    .bat-tip {
+      width: 2px;
+      height: 4px;
+      background: var(--lcd-ink);
+    }
+
+    /* LCD Main Viewport */
+    .lcd-body {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 240px;
+      height: 144px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* LCD Overlay Screens (Menu, Pause, Game Over, High Score) */
+    .lcd-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--lcd-bg);
+      display: none;
+      flex-direction: column;
+      padding: 5px 7px;
+      z-index: 10;
+    }
+
+    .lcd-overlay.visible {
+      display: flex;
+    }
+
+    .lcd-overlay.transparent-bg {
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed var(--lcd-ink);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .menu-title {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 5px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      font-weight: 700;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .menu-item.selected {
+      background: var(--lcd-ink);
+      color: var(--lcd-bg);
+    }
+
+    .menu-val {
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Popup box for Pause / Game Over */
+    .lcd-dialog {
+      width: 212px;
+      background: var(--lcd-bg);
+      border: 2px solid var(--lcd-ink);
+      box-shadow: 3px 3px 0 var(--lcd-ink);
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .lcd-dialog h3 {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      border-bottom: 1.5px solid var(--lcd-ink);
+      padding-bottom: 3px;
+    }
+
+    .lcd-dialog p {
+      margin: 3px 0;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .lcd-badge {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      background: var(--lcd-ink);
+      color: var(--lcd-bg);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* Highscore table */
+    .hs-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hs-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted var(--lcd-ink);
+      padding-bottom: 2px;
+    }
+
+    /* LCD Soft-key Footer */
+    .lcd-footer {
+      height: 20px;
+      padding: 0 6px;
+      border-top: 1.5px solid var(--lcd-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .lcd-footer span {
+      cursor: pointer;
+    }
+
+    /* ================= NAVIGATION & D-PAD CLUSTER ================= */
+    .nav-cluster {
+      display: grid;
+      grid-template-columns: 74px 1fr 74px;
+      grid-template-rows: 36px 36px;
+      gap: 7px 10px;
+      align-items: center;
+      margin-bottom: 13px;
+    }
+
+    .soft-key, .call-key {
+      height: 33px;
+      border: 1px solid #101218;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #323746 0%, #20242e 100%);
+      color: var(--key-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 3px 0 #101218,
+        inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.06s, box-shadow 0.06s;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .soft-key:active, .soft-key.pressed,
+    .call-key:active, .call-key.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #101218, inset 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .soft-bar {
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: #cfd6e4;
+    }
+
+    .call-green {
+      color: #4ade80;
+      font-size: 15px;
+    }
+
+    .call-red {
+      color: #f87171;
+      font-size: 15px;
+    }
+
+    /* Iconic Nokia Square-Rounded Metallic D-Pad */
+    .dpad-wrap {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      width: 98px;
+      height: 82px;
+      margin: 0 auto;
+      padding: 4px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #c2c9d6 0%, #6f778a 48%, #9aa2b4 100%);
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      position: relative;
+    }
+
+    .dpad-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #2d323e 0%, #1c2029 100%);
+      overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .dpad-btn {
+      position: absolute;
+      background: transparent;
+      border: none;
+      color: #adb6c8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      padding: 0;
+      transition: background 0.06s, color 0.06s;
+    }
+
+    .dpad-btn:active, .dpad-btn.pressed {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .dpad-up    { top: 0; left: 22px; right: 22px; height: 24px; }
+    .dpad-down  { bottom: 0; left: 22px; right: 22px; height: 24px; }
+    .dpad-left  { left: 0; top: 18px; bottom: 18px; width: 26px; }
+    .dpad-right { right: 0; top: 18px; bottom: 18px; width: 26px; }
+
+    .dpad-ok {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid #4d5566;
+      background: linear-gradient(180deg, #3c4252 0%, #242833 100%);
+      color: #dfe6f3;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      transition: transform 0.06s;
+    }
+
+    .dpad-ok:active, .dpad-ok.pressed {
+      transform: translate(-50%, calc(-50% + 1.5px));
+      background: #1b1f28;
+    }
+
+    /* ================= T9 RUBBER KEYPAD ================= */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px 9px;
+      padding: 8px;
+      border-radius: 16px 16px 26px 26px;
+      background: rgba(10, 12, 17, 0.45);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65);
+    }
+
+    .num-key {
+      height: 37px;
+      border-radius: 10px;
+      border: 1px solid #12151c;
+      background: linear-gradient(180deg, var(--key-top) 0%, var(--key-bg) 100%);
+      color: var(--key-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      box-shadow:
+        0 3px 0 #0d0f14,
+        inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      transition: transform 0.06s, box-shadow 0.06s, background 0.06s;
+      padding: 0 4px;
+    }
+
+    .num-key:active, .num-key.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #0d0f14, inset 0 1px 3px rgba(0, 0, 0, 0.7);
+      background: #232732;
+    }
+
+    .num-key.dir-key {
+      border-color: #363d4f;
+    }
+
+    .num-main {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .num-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--key-sub);
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    .num-arrow {
+      color: #8cc464;
+      font-weight: 900;
+    }
+
+    .mic-hole {
+      width: 24px;
+      height: 3px;
+      border-radius: 2px;
+      background: #0d0f14;
+      margin: 11px auto 0;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    /* ================= SIDE GUIDE PANEL ================= */
+    .guide-panel {
+      width: 280px;
+      background: rgba(24, 29, 40, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .guide-panel h1 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      color: #b7d972;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-panel .subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: #9ba5ba;
+      line-height: 1.45;
+    }
+
+    .guide-section {
+      margin-bottom: 14px;
+    }
+
+    .guide-section h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7c879e;
+    }
+
+    .key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .key-row:last-child {
+      border-bottom: none;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: "Consolas", monospace;
+      color: #e4eaf5;
+      background: #2b3242;
+      border: 1px solid #444e64;
+      border-bottom-width: 2px;
+      border-radius: 5px;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #262e3f;
+      color: #e5ebf7;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .pill-btn:hover {
+      background: #323c52;
+      border-color: rgba(183, 217, 114, 0.5);
+    }
+
+    @media (max-width: 720px) {
+      .stage {
+        flex-direction: column;
+        gap: 18px;
+        padding: 12px;
+      }
+      .guide-panel {
+        width: 312px;
+      }
+    }
+
+    @media (max-height: 670px) and (min-width: 721px) {
+      .phone-scaler {
+        transform: scale(0.9);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- NOKIA 1080 HANDSET -->
+    <div class="phone-scaler">
+      <div class="phone" aria-label="Điện thoại Nokia 1080">
+        <div class="earpiece-wrap">
+          <div class="earpiece">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="brand-row">
+            <span class="brand-name">NOKIA</span>
+            <span class="brand-model">1080</span>
+          </div>
+        </div>
+
+        <!-- LCD SCREEN -->
+        <div class="screen-bezel">
+          <div class="lcd" id="lcdScreen">
+            <!-- Top Status / HUD Bar -->
+            <div class="lcd-header">
+              <div class="lcd-header-left" id="hudLeft">
+                <span class="sig-icon" aria-hidden="true">
+                  <i style="height:3px"></i>
+                  <i style="height:5px"></i>
+                  <i style="height:7px"></i>
+                  <i style="height:9px"></i>
+                </span>
+                <span id="scoreText">0000</span>
+                <span class="creator-tag" id="creatorTag">Created by Khanh Huyen</span>
+              </div>
+
+              <div class="lcd-header-right" id="hudRight">
+                <span id="hudMeta">LV5</span>
+                <span id="soundIndicator">♪</span>
+                <span class="bat-icon" aria-hidden="true">
+                  <span class="bat-body"><i></i><i></i><i></i></span>
+                  <span class="bat-tip"></span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Main LCD Display Area -->
+            <div class="lcd-body">
+              <canvas id="gameCanvas" width="240" height="144"></canvas>
+
+              <!-- Main Menu Screen -->
+              <div class="lcd-overlay visible" id="menuOverlay">
+                <div class="menu-banner">
+                  <span class="menu-title">RẮN SĂN MỒI</span>
+                  <span style="font-size:10px;font-weight:800;">XENZIA</span>
+                </div>
+                <ul class="menu-list" id="menuList"></ul>
+              </div>
+
+              <!-- High Score Screen -->
+              <div class="lcd-overlay" id="highscoreOverlay">
+                <div class="menu-banner">
+                  <span class="menu-title">ĐIỂM CAO</span>
+                  <span style="font-size:10px;font-weight:800;">TOP</span>
+                </div>
+                <div class="hs-box" id="hsContent"></div>
+              </div>
+
+              <!-- Pause Dialog -->
+              <div class="lcd-overlay transparent-bg" id="pauseOverlay">
+                <div class="lcd-dialog">
+                  <h3>TẠM DỪNG</h3>
+                  <p>Điểm: <span id="pauseScore">0</span></p>
+                  <p style="font-size:11px;">Nhấn OK để tiếp tục</p>
+                </div>
+              </div>
+
+              <!-- Game Over / Victory Dialog -->
+              <div class="lcd-overlay transparent-bg" id="gameoverOverlay">
+                <div class="lcd-dialog">
+                  <h3 id="goTitle">THUA RỒI!</h3>
+                  <p>Điểm: <strong id="goScore">0</strong></p>
+                  <p>Kỷ lục: <strong id="goBest">0</strong></p>
+                  <div id="goNewRecord" class="lcd-badge" style="display:none;">★ KỶ LỤC MỚI ★</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soft Key Labels -->
+            <div class="lcd-footer">
+              <span id="softLeftLabel">Chọn</span>
+              <span id="softCenterLabel" style="font-size:10px;opacity:0.75;"></span>
+              <div class="bonus-hud" id="bonusHud">
+                <span id="bonusIcon">★</span>
+                <div class="bonus-bar-outer">
+                  <div class="bonus-bar-inner" id="bonusBar"></div>
+                </div>
+              </div>
+              <span id="softRightLabel">Đèn LCD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NAVIGATION CLUSTER -->
+        <div class="nav-cluster">
+          <button class="soft-key" id="btnSoftLeft" title="Phím chức năng trái">
+            <span class="soft-bar"></span>
+          </button>
+
+          <div class="dpad-wrap">
+            <div class="dpad-inner">
+              <button class="dpad-btn dpad-up" id="btnUp" aria-label="Lên">▲</button>
+              <button class="dpad-btn dpad-down" id="btnDown" aria-label="Xuống">▼</button>
+              <button class="dpad-btn dpad-left" id="btnLeft" aria-label="Trái">◄</button>
+              <button class="dpad-btn dpad-right" id="btnRight" aria-label="Phải">►</button>
+              <button class="dpad-ok" id="btnOk" aria-label="Chọn / OK">OK</button>
+            </div>
+          </div>
+
+          <button class="soft-key" id="btnSoftRight" title="Phím chức năng phải">
+            <span class="soft-bar"></span>
+          </button>
+
+          <button class="call-key call-green" id="btnCall" title="Bắt đầu / Tiếp tục">✆</button>
+          <button class="call-key call-red" id="btnEnd" title="Quay lại / Menu">✕</button>
+        </div>
+
+        <!-- T9 KEYPAD -->
+        <div class="keypad">
+          <button class="num-key" data-num="1"><span class="num-main">1</span><span class="num-sub">o_o</span></button>
+          <button class="num-key dir-key" data-num="2" id="key2"><span class="num-main">2</span><span class="num-sub">abc<br><span class="num-arrow">▲</span></span></button>
+          <button class="num-key" data-num="3"><span class="num-main">3</span><span class="num-sub">def</span></button>
+
+          <button class="num-key dir-key" data-num="4" id="key4"><span class="num-main">4</span><span class="num-sub">ghi<br><span class="num-arrow">◄</span></span></button>
+          <button class="num-key dir-key" data-num="5" id="key5"><span class="num-main">5</span><span class="num-sub">jkl<br><span class="num-arrow">OK</span></span></button>
+          <button class="num-key dir-key" data-num="6" id="key6"><span class="num-main">6</span><span class="num-sub">mno<br><span class="num-arrow">►</span></span></button>
+
+          <button class="num-key" data-num="7"><span class="num-main">7</span><span class="num-sub">pqrs</span></button>
+          <button class="num-key dir-key" data-num="8" id="key8"><span class="num-main">8</span><span class="num-sub">tuv<br><span class="num-arrow">▼</span></span></button>
+          <button class="num-key" data-num="9"><span class="num-main">9</span><span class="num-sub">wxyz</span></button>
+
+          <button class="num-key" data-num="*" id="keyStar" title="Đổi đèn nền LCD"><span class="num-main">*</span><span class="num-sub">+<br>☀</span></button>
+          <button class="num-key" data-num="0" id="keyZero" title="Bật / Tắt âm thanh"><span class="num-main">0</span><span class="num-sub">␣<br>♪</span></button>
+          <button class="num-key" data-num="#" id="keyHash" title="Tạm dừng"><span class="num-main">#</span><span class="num-sub">⇧<br>❚❚</span></button>
+        </div>
+
+        <div class="mic-hole"></div>
+      </div>
+    </div>
+
+    <!-- SIDE CONTROL GUIDE -->
+    <aside class="guide-panel">
+      <h1>🐍 Rắn Săn Mồi 1080</h1>
+      <p class="subtitle">
+        Phiên bản cổ điển mô phỏng điện thoại cục gạch Nokia với màn hình đơn sắc, mồi thưởng tính giờ và âm thanh 8-bit.
+      </p>
+
+      <div class="guide-section">
+        <h2>Điều khiển bàn phím</h2>
+        <div class="key-row"><span>Di chuyển rắn</span><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> / <kbd>WASD</kbd></span></div>
+        <div class="key-row"><span>Kiểu bấm cục gạch</span><span><kbd>2</kbd> <kbd>4</kbd> <kbd>6</kbd> <kbd>8</kbd></span></div>
+        <div class="key-row"><span>Chọn / Tạm dừng</span><span><kbd>Enter</kbd> / <kbd>Space</kbd> / <kbd>5</kbd></span></div>
+        <div class="key-row"><span>Về Menu</span><span><kbd>Esc</kbd></span></div>
+        <div class="key-row"><span>Đổi màu đèn LCD</span><span><kbd>L</kbd> hoặc phím <kbd>*</kbd></span></div>
+        <div class="key-row"><span>Bật / Tắt tiếng</span><span><kbd>M</kbd> hoặc phím <kbd>0</kbd></span></div>
+      </div>
+
+      <div class="guide-section">
+        <h2>Mẹo chơi</h2>
+        <p class="subtitle" style="margin-bottom:0;">
+          Mỗi khi ăn <strong>5 mồi thường</strong>, một <strong>con mồi lớn</strong> sẽ xuất hiện trong thời gian ngắn. Ăn càng nhanh điểm thưởng càng cao!
+        </p>
+      </div>
+
+      <div class="quick-actions">
+        <button class="pill-btn" id="quickBacklight">☀ Đổi đèn LCD</button>
+        <button class="pill-btn" id="quickSound">♪ Tiếng: Bật</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (() => {
+      // ================================================================
+      // CONSTANTS & GAME GRID (24x14 cells * 10px = 240x140 + 2px border)
+      // ================================================================
+      const COLS = 24;
+      const ROWS = 14;
+      const CELL = 10;      // 10x10 px per cell (rendered in crisp 2x2 dot blocks = 5x5 Nokia dots!)
+      const DOT = 2;        // 1 Nokia LCD dot = 2x2 canvas pixels
+      const OFFSET_X = 0;
+      const OFFSET_Y = 2;
+
+      const STORAGE_KEY = "nokia1080_snake_save_v1";
+
+      const MODES = [
+        { id: "classic", name: "Tự do", desc: "Xuyên tường" },
+        { id: "box",     name: "Hộp kín", desc: "Đâm tường thua" },
+        { id: "rails",   name: "Đường ray", desc: "Tường song song" },
+        { id: "maze",    name: "Mê cung", desc: "Chướng ngại" }
+      ];
+
+      // Speed levels 1..9 (tick duration in ms)
+      const SPEED_MS = [240, 205, 175, 150, 128, 108, 92, 78, 64];
+
+      // ================================================================
+      // PERSISTENT SETTINGS & HIGH SCORES
+      // ================================================================
+      const defaultSave = {
+        modeIndex: 0,
+        level: 5,
+        sound: true,
+        lcdTheme: "green", // "green" | "ice"
+        highScores: { classic: 0, box: 0, rails: 0, maze: 0 }
+      };
+
+      function cloneDefaultSave() {
+        return JSON.parse(JSON.stringify(defaultSave));
+      }
+
+      let save = loadSave();
+
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaultSave();
+          const parsed = JSON.parse(raw);
+          return {
+            ...cloneDefaultSave(),
+            ...parsed,
+            highScores: { ...defaultSave.highScores, ...(parsed.highScores || {}) }
+          };
+        } catch {
+          return cloneDefaultSave();
+        }
+      }
+
+      function persistSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+        } catch {
+          // Ignore storage quota / private mode issues
+        }
+      }
+
+      // ================================================================
+      // RETRO NOKIA PIEZO AUDIO SYNTH (Web Audio API)
+      // ================================================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!save.sound) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = "square", volume = 0.06, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.01);
+      }
+
+      const sfx = {
+        click() {
+          playTone(1320, 0.028, "square", 0.035);
+        },
+        select() {
+          playTone(1046, 0.04, "square", 0.045, 0);
+          playTone(1568, 0.055, "square", 0.045, 0.045);
+        },
+        eat() {
+          playTone(880, 0.045, "square", 0.055, 0);
+          playTone(1318, 0.06, "square", 0.055, 0.045);
+        },
+        bonusSpawn() {
+          playTone(988, 0.04, "square", 0.045, 0);
+          playTone(1318, 0.04, "square", 0.045, 0.05);
+          playTone(1760, 0.06, "square", 0.045, 0.1);
+        },
+        bonusEat() {
+          playTone(1046, 0.05, "square", 0.06, 0);
+          playTone(1318, 0.05, "square", 0.06, 0.055);
+          playTone(1568, 0.05, "square", 0.06, 0.11);
+          playTone(2093, 0.09, "square", 0.06, 0.165);
+        },
+        crash() {
+          playTone(392, 0.11, "square", 0.07, 0);
+          playTone(311, 0.12, "square", 0.07, 0.12);
+          playTone(233, 0.15, "square", 0.07, 0.25);
+          playTone(165, 0.28, "sawtooth", 0.06, 0.41);
+        },
+        win() {
+          const notes = [1046, 1318, 1568, 2093, 1568, 2093];
+          notes.forEach((n, i) => playTone(n, 0.08, "square", 0.055, i * 0.09));
+        },
+        start() {
+          playTone(659, 0.05, "square", 0.045, 0);
+          playTone(880, 0.05, "square", 0.045, 0.055);
+          playTone(1175, 0.08, "square", 0.045, 0.11);
+        }
+      };
+
+      // ================================================================
+      // DOM REFERENCES
+      // ================================================================
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const scoreText = document.getElementById("scoreText");
+      const hudMeta = document.getElementById("hudMeta");
+      const soundIndicator = document.getElementById("soundIndicator");
+      const bonusHud = document.getElementById("bonusHud");
+      const bonusBar = document.getElementById("bonusBar");
+      const bonusIcon = document.getElementById("bonusIcon");
+
+      const menuOverlay = document.getElementById("menuOverlay");
+      const menuListEl = document.getElementById("menuList");
+      const highscoreOverlay = document.getElementById("highscoreOverlay");
+      const hsContent = document.getElementById("hsContent");
+      const pauseOverlay = document.getElementById("pauseOverlay");
+      const pauseScore = document.getElementById("pauseScore");
+      const gameoverOverlay = document.getElementById("gameoverOverlay");
+      const goTitle = document.getElementById("goTitle");
+      const goScore = document.getElementById("goScore");
+      const goBest = document.getElementById("goBest");
+      const goNewRecord = document.getElementById("goNewRecord");
+
+      const softLeftLabel = document.getElementById("softLeftLabel");
+      const softCenterLabel = document.getElementById("softCenterLabel");
+      const softRightLabel = document.getElementById("softRightLabel");
+
+      const quickBacklight = document.getElementById("quickBacklight");
+      const quickSound = document.getElementById("quickSound");
+
+      // ================================================================
+      // GAME STATE
+      // ================================================================
+      // States: "menu" | "playing" | "paused" | "dying" | "gameover" | "highscore"
+      let state = "menu";
+      let menuIndex = 0;
+
+      let snake = [];
+      let dir = { x: 1, y: 0 };
+      let inputQueue = [];
+      let food = null;
+      let bonusFood = null;
+      let bonusTicksLeft = 0;
+      let bonusMaxTicks = 28;
+      let foodsEatenCount = 0;
+      let digestedCoords = []; // positions where food bulge travels down snake body
+      let walls = new Set();
+      let score = 0;
+      let lastTickTime = 0;
+      let deathBlinkCount = 0;
+      let deathBlinkVisible = true;
+      let deathTimer = null;
+
+      // ================================================================
+      // OBSTACLE WALLS GENERATOR (Nokia Snake Xenzia style)
+      // ================================================================
+      function buildWalls(modeId) {
+        const set = new Set();
+        const add = (x, y) => set.add(`${x},${y}`);
+
+        if (modeId === "rails") {
+          // Classic horizontal rails on top & bottom with center gap
+          for (let x = 3; x <= COLS - 4; x++) {
+            if (x >= 10 && x <= 13) continue;
+            add(x, 2);
+            add(x, ROWS - 3);
+          }
+          // Small side pillars
+          for (let y = 5; y <= ROWS - 6; y++) {
+            add(2, y);
+            add(COLS - 3, y);
+          }
+        } else if (modeId === "maze") {
+          // Corner L-brackets + center blocks (leaving middle spawn row clear)
+          for (let x = 0; x < 6; x++) {
+            add(x, 0);
+            add(COLS - 1 - x, 0);
+            add(x, ROWS - 1);
+            add(COLS - 1 - x, ROWS - 1);
+          }
+          for (let y = 0; y < 4; y++) {
+            add(0, y);
+            add(COLS - 1, y);
+            add(0, ROWS - 1 - y);
+            add(COLS - 1, ROWS - 1 - y);
+          }
+          // Inner symmetric bars
+          for (let x = 8; x <= 15; x++) {
+            add(x, 3);
+            add(x, ROWS - 4);
+          }
+          add(5, 5); add(5, 6); add(5, 7); add(5, 8);
+          add(COLS - 6, 5); add(COLS - 6, 6); add(COLS - 6, 7); add(COLS - 6, 8);
+        }
+        return set;
+      }
+
+      function hasWall(x, y) {
+        return walls.has(`${x},${y}`);
+      }
+
+      // ================================================================
+      // THEME & SOUND HELPERS
+      // ================================================================
+      function applyTheme() {
+        document.body.classList.toggle("lcd-ice", save.lcdTheme === "ice");
+        quickBacklight.textContent = save.lcdTheme === "green" ? "☀ Đèn: Xanh cổ điển" : "☀ Đèn: Trắng 1280";
+        renderMenu();
+        if (state !== "menu") drawGame();
+      }
+
+      function toggleTheme() {
+        save.lcdTheme = save.lcdTheme === "green" ? "ice" : "green";
+        persistSave();
+        sfx.click();
+        applyTheme();
+      }
+
+      function applySoundUI() {
+        soundIndicator.textContent = save.sound ? "♪" : "×";
+        quickSound.textContent = save.sound ? "♪ Tiếng: Bật" : "× Tiếng: Tắt";
+        renderMenu();
+      }
+
+      function toggleSound() {
+        save.sound = !save.sound;
+        persistSave();
+        if (save.sound) sfx.click();
+        applySoundUI();
+      }
+
+      // ================================================================
+      // MENU SYSTEM
+      // ================================================================
+      function getMenuItems() {
+        return [
+          { id: "play",    label: "Chơi mới", value: "►" },
+          { id: "mode",    label: "Chế độ",   value: `◄ ${MODES[save.modeIndex].name} ►` },
+          { id: "level",   label: "Tốc độ",   value: `◄ Mức ${save.level} ►` },
+          { id: "scores",  label: "Điểm cao", value: `${save.highScores[MODES[save.modeIndex].id]}` },
+          { id: "sound",   label: "Âm thanh", value: save.sound ? "Bật" : "Tắt" },
+          { id: "theme",   label: "Đèn LCD",  value: save.lcdTheme === "green" ? "Xanh" : "Trắng" }
+        ];
+      }
+
+      function renderMenu() {
+        const items = getMenuItems();
+        menuListEl.innerHTML = "";
+        items.forEach((item, idx) => {
+          const li = document.createElement("li");
+          li.className = "menu-item" + (idx === menuIndex ? " selected" : "");
+          li.innerHTML = `<span>${item.label}</span><span class="menu-val">${item.value}</span>`;
+          li.addEventListener("click", () => {
+            if (menuIndex === idx) {
+              activateMenuItem();
+            } else {
+              menuIndex = idx;
+              sfx.click();
+              renderMenu();
+            }
+          });
+          menuListEl.appendChild(li);
+        });
+      }
+
+      function updateHUDAndOverlays() {
+        menuOverlay.classList.toggle("visible", state === "menu");
+        highscoreOverlay.classList.toggle("visible", state === "highscore");
+        pauseOverlay.classList.toggle("visible", state === "paused");
+        gameoverOverlay.classList.toggle("visible", state === "gameover");
+
+        const mode = MODES[save.modeIndex];
+        hudMeta.textContent = `LV${save.level}`;
+        scoreText.textContent = String(score).padStart(4, "0");
+
+        if (state === "menu") {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+          scoreText.textContent = "1080";
+          softLeftLabel.textContent = "Chọn";
+          softCenterLabel.textContent = mode.desc;
+          softRightLabel.textContent = "Đèn LCD";
+          renderMenu();
+        } else if (state === "highscore") {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+          scoreText.textContent = "TOP";
+          softLeftLabel.textContent = "Xóa điểm";
+          softCenterLabel.textContent = "";
+          softRightLabel.textContent = "Quay lại";
+          renderHighScores();
+        } else if (state === "playing") {
+          softLeftLabel.textContent = "Tạm dừng";
+          softCenterLabel.textContent = mode.name;
+          softRightLabel.textContent = "Menu";
+          updateBonusHUD();
+        } else if (state === "paused") {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+          pauseScore.textContent = score;
+          softLeftLabel.textContent = "Tiếp tục";
+          softCenterLabel.textContent = "TẠM DỪNG";
+          softRightLabel.textContent = "Menu";
+        } else if (state === "dying") {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+          softLeftLabel.textContent = "...";
+          softCenterLabel.textContent = "";
+          softRightLabel.textContent = "";
+        } else if (state === "gameover") {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+          softLeftLabel.textContent = "Chơi lại";
+          softCenterLabel.textContent = "";
+          softRightLabel.textContent = "Menu";
+        }
+      }
+
+      function renderHighScores() {
+        hsContent.innerHTML = MODES.map(m => {
+          const val = save.highScores[m.id] || 0;
+          return `<div class="hs-row"><span>${m.name}</span><span>${String(val).padStart(4, "0")}</span></div>`;
+        }).join("");
+      }
+
+      function activateMenuItem(delta = 1) {
+        const items = getMenuItems();
+        const item = items[menuIndex];
+        if (!item) return;
+
+        if (item.id === "play") {
+          startNewGame();
+        } else if (item.id === "mode") {
+          save.modeIndex = (save.modeIndex + delta + MODES.length) % MODES.length;
+          persistSave();
+          sfx.click();
+          updateHUDAndOverlays();
+        } else if (item.id === "level") {
+          save.level = ((save.level - 1 + delta + 9) % 9) + 1;
+          persistSave();
+          sfx.click();
+          updateHUDAndOverlays();
+        } else if (item.id === "scores") {
+          sfx.select();
+          state = "highscore";
+          updateHUDAndOverlays();
+        } else if (item.id === "sound") {
+          toggleSound();
+        } else if (item.id === "theme") {
+          toggleTheme();
+        }
+      }
+
+      // ================================================================
+      // GAMEPLAY CORE
+      // ================================================================
+      function startNewGame() {
+        clearTimeout(deathTimer);
+        const mode = MODES[save.modeIndex];
+        walls = buildWalls(mode.id);
+
+        // Start snake centered horizontally on clear row (y = 7)
+        const startY = 7;
+        const startX = 11;
+        snake = [
+          { x: startX,     y: startY },
+          { x: startX - 1, y: startY },
+          { x: startX - 2, y: startY },
+          { x: startX - 3, y: startY },
+          { x: startX - 4, y: startY }
+        ];
+        dir = { x: 1, y: 0 };
+        inputQueue = [];
+        score = 0;
+        foodsEatenCount = 0;
+        digestedCoords = [];
+        bonusFood = null;
+        bonusTicksLeft = 0;
+        deathBlinkVisible = true;
+
+        spawnFood();
+        state = "playing";
+        lastTickTime = performance.now();
+        sfx.start();
+        updateHUDAndOverlays();
+        drawGame();
+      }
+
+      function getFreeCells(excludeBonus = true) {
+        const occupied = new Set();
+        for (const seg of snake) occupied.add(`${seg.x},${seg.y}`);
+        for (const w of walls) occupied.add(w);
+        if (food) occupied.add(`${food.x},${food.y}`);
+        if (excludeBonus && bonusFood) occupied.add(`${bonusFood.x},${bonusFood.y}`);
+
+        const free = [];
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+          }
+        }
+        return free;
+      }
+
+      function spawnFood() {
+        food = null;
+        const free = getFreeCells(true);
+        if (free.length === 0) {
+          triggerEndGame(true);
+          return;
+        }
+        food = free[Math.floor(Math.random() * free.length)];
+      }
+
+      function spawnBonusFood() {
+        const free = getFreeCells(false);
+        if (free.length === 0) return;
+        const types = ["bug", "mouse", "frog", "spider"];
+        const chosen = free[Math.floor(Math.random() * free.length)];
+        bonusFood = {
+          x: chosen.x,
+          y: chosen.y,
+          kind: types[Math.floor(Math.random() * types.length)]
+        };
+        bonusMaxTicks = Math.max(22, 34 - save.level);
+        bonusTicksLeft = bonusMaxTicks;
+        sfx.bonusSpawn();
+        updateBonusHUD();
+      }
+
+      function updateBonusHUD() {
+        if (bonusFood && bonusTicksLeft > 0) {
+          bonusHud.classList.add("active");
+          softCenterLabel.style.display = "none";
+          const pct = Math.max(0, (bonusTicksLeft / bonusMaxTicks) * 100);
+          bonusBar.style.width = `${pct}%`;
+          bonusIcon.textContent = bonusFood.kind === "mouse" ? "♦" : bonusFood.kind === "frog" ? "♣" : "★";
+        } else {
+          bonusHud.classList.remove("active");
+          softCenterLabel.style.display = "";
+        }
+      }
+
+      function queueDirection(dx, dy) {
+        if (state !== "playing") return;
+        const last = inputQueue.length > 0 ? inputQueue[inputQueue.length - 1] : dir;
+        // Ignore same or opposite direction
+        if ((last.x === dx && last.y === dy) || (last.x + dx === 0 && last.y + dy === 0)) {
+          return;
+        }
+        if (inputQueue.length < 2) {
+          inputQueue.push({ x: dx, y: dy });
+        }
+      }
+
+      function tick() {
+        if (state !== "playing") return;
+
+        if (inputQueue.length > 0) {
+          dir = inputQueue.shift();
+        }
+
+        const mode = MODES[save.modeIndex];
+        let nx = snake[0].x + dir.x;
+        let ny = snake[0].y + dir.y;
+
+        // Wall check or wrap-around
+        if (mode.id === "box") {
+          if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
+            triggerCrash();
+            return;
+          }
+        } else {
+          nx = (nx + COLS) % COLS;
+          ny = (ny + ROWS) % ROWS;
+        }
+
+        // Obstacle wall check
+        if (hasWall(nx, ny)) {
+          triggerCrash();
+          return;
+        }
+
+        const ateRegular = food && nx === food.x && ny === food.y;
+        const ateBonus = bonusFood && nx === bonusFood.x && ny === bonusFood.y;
+        const willGrow = ateRegular; // Nokia Snake: regular food grows tail; bonus food gives big points!
+
+        // Self-collision check (tail moves away unless growing)
+        const checkLen = willGrow ? snake.length : snake.length - 1;
+        for (let i = 0; i < checkLen; i++) {
+          if (snake[i].x === nx && snake[i].y === ny) {
+            triggerCrash();
+            return;
+          }
+        }
+
+        // Advance snake
+        snake.unshift({ x: nx, y: ny });
+        if (!willGrow) {
+          snake.pop();
+        }
+
+        // Update digested food bulge markers
+        if (ateRegular || ateBonus) {
+          digestedCoords.push({ x: nx, y: ny });
+        }
+        const snakeSet = new Set(snake.map(s => `${s.x},${s.y}`));
+        digestedCoords = digestedCoords.filter(c => snakeSet.has(`${c.x},${c.y}`));
+
+        // Handle eating regular food
+        if (ateRegular) {
+          score += save.level;
+          foodsEatenCount += 1;
+          sfx.eat();
+          spawnFood();
+          if (state !== "playing") return;
+
+          if (foodsEatenCount % 5 === 0 && !bonusFood) {
+            spawnBonusFood();
+          }
+        }
+
+        // Handle eating bonus food
+        if (ateBonus) {
+          const bonusPts = Math.max(10, Math.round(bonusTicksLeft * save.level * 0.9));
+          score += bonusPts;
+          bonusFood = null;
+          bonusTicksLeft = 0;
+          sfx.bonusEat();
+          updateBonusHUD();
+        } else if (bonusFood) {
+          bonusTicksLeft -= 1;
+          if (bonusTicksLeft <= 0) {
+            bonusFood = null;
+            bonusTicksLeft = 0;
+          }
+          updateBonusHUD();
+        }
+
+        scoreText.textContent = String(score).padStart(4, "0");
+        drawGame();
+      }
+
+      function triggerCrash() {
+        state = "dying";
+        deathBlinkCount = 0;
+        deathBlinkVisible = false;
+        sfx.crash();
+        updateHUDAndOverlays();
+        drawGame();
+
+        const blink = () => {
+          deathBlinkCount += 1;
+          deathBlinkVisible = !deathBlinkVisible;
+          drawGame();
+          if (deathBlinkCount < 7) {
+            deathTimer = setTimeout(blink, 105);
+          } else {
+            deathBlinkVisible = true;
+            triggerEndGame(false);
+          }
+        };
+        deathTimer = setTimeout(blink, 105);
+      }
+
+      function triggerEndGame(won) {
+        state = "gameover";
+        const modeId = MODES[save.modeIndex].id;
+        const prevBest = save.highScores[modeId] || 0;
+        let isNewRecord = false;
+        if (score > prevBest) {
+          save.highScores[modeId] = score;
+          persistSave();
+          isNewRecord = true;
+        }
+
+        if (won) sfx.win();
+        goTitle.textContent = won ? "CHIẾN THẮNG!" : "THUA RỒI!";
+        goScore.textContent = score;
+        goBest.textContent = save.highScores[modeId];
+        goNewRecord.style.display = isNewRecord ? "inline-block" : "none";
+        updateHUDAndOverlays();
+        drawGame();
+      }
+
+      // ================================================================
+      // PIXEL-ART NOKIA LCD RENDERER
+      // ================================================================
+      function getLCDColors() {
+        const styles = getComputedStyle(document.body);
+        return {
+          ink: styles.getPropertyValue("--lcd-ink").trim() || "#1b2814",
+          off: styles.getPropertyValue("--lcd-pixel-off").trim() || "rgba(27,40,20,0.08)"
+        };
+      }
+
+      function drawDot(cellX, cellY, subX, subY, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(
+          OFFSET_X + cellX * CELL + subX * DOT,
+          OFFSET_Y + cellY * CELL + subY * DOT,
+          DOT,
+          DOT
+        );
+      }
+
+      function drawSprite5x5(cellX, cellY, rows5, color) {
+        ctx.fillStyle = color;
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (rows5[r][c] === "#") {
+              ctx.fillRect(
+                OFFSET_X + cellX * CELL + c * DOT,
+                OFFSET_Y + cellY * CELL + r * DOT,
+                DOT,
+                DOT
+              );
+            }
+          }
+        }
+      }
+
+      function wrappedDelta(from, to) {
+        let dx = to.x - from.x;
+        let dy = to.y - from.y;
+        if (dx > 1) dx = -1;
+        if (dx < -1) dx = 1;
+        if (dy > 1) dy = -1;
+        if (dy < -1) dy = 1;
+        return { x: dx, y: dy };
+      }
+
+      function drawGame() {
+        const { ink, off } = getLCDColors();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        const mode = MODES[save.modeIndex];
+
+        // Outer border for Box mode, subtle dotted border for Open modes
+        if (mode.id === "box") {
+          ctx.strokeStyle = ink;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+        } else {
+          ctx.strokeStyle = off;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(0.5, 1.5, canvas.width - 1, canvas.height - 3);
+        }
+
+        // Draw obstacle walls (classic hatched Nokia brick block)
+        const wallSprite = [
+          "#####",
+          "#.#.#",
+          "#####",
+          "#.#.#",
+          "#####"
+        ];
+        for (const key of walls) {
+          const [wx, wy] = key.split(",").map(Number);
+          drawSprite5x5(wx, wy, wallSprite, ink);
+        }
+
+        // Draw regular food (iconic Nokia hollow diamond / cross dot)
+        if (food) {
+          const foodSprite = [
+            "..#..",
+            ".#.#.",
+            "#...#",
+            ".#.#.",
+            "..#.."
+          ];
+          drawSprite5x5(food.x, food.y, foodSprite, ink);
+        }
+
+        // Draw bonus critter food (blinks slightly when time is almost up)
+        if (bonusFood) {
+          const blinkHide = bonusTicksLeft <= 6 && (Math.floor(performance.now() / 120) % 2 === 0);
+          if (!blinkHide) {
+            const sprites = {
+              bug: [
+                "#...#",
+                ".###.",
+                "#####",
+                ".###.",
+                "#.#.#"
+              ],
+              mouse: [
+                ".#.#.",
+                ".###.",
+                "#####",
+                ".###.",
+                "..#.."
+              ],
+              frog: [
+                "#...#",
+                "#####",
+                ".###.",
+                "#####",
+                "#...#"
+              ],
+              spider: [
+                "#.#.#",
+                ".###.",
+                "#####",
+                ".###.",
+                "#...#"
+              ]
+            };
+            drawSprite5x5(bonusFood.x, bonusFood.y, sprites[bonusFood.kind] || sprites.bug, ink);
+          }
+        }
+
+        // Draw snake
+        if (!deathBlinkVisible || snake.length === 0) return;
+
+        const bulgeSet = new Set(digestedCoords.map(c => `${c.x},${c.y}`));
+
+        // Check if head is right next to food (for classic open-mouth animation!)
+        let aheadX = snake[0].x + dir.x;
+        let aheadY = snake[0].y + dir.y;
+        if (mode.id !== "box") {
+          aheadX = (aheadX + COLS) % COLS;
+          aheadY = (aheadY + ROWS) % ROWS;
+        }
+        const mouthOpen =
+          (food && food.x === aheadX && food.y === aheadY) ||
+          (bonusFood && bonusFood.x === aheadX && bonusFood.y === aheadY);
+
+        for (let i = snake.length - 1; i >= 0; i--) {
+          const seg = snake[i];
+          const isHead = i === 0;
+          const isTail = i === snake.length - 1;
+          const isBulge = !isHead && !isTail && bulgeSet.has(`${seg.x},${seg.y}`);
+
+          if (isHead) {
+            drawSnakeHead(seg.x, seg.y, dir, mouthOpen, ink);
+          } else if (isTail) {
+            const toward = wrappedDelta(seg, snake[i - 1]);
+            drawSnakeTail(seg.x, seg.y, toward, ink);
+          } else {
+            const toPrev = wrappedDelta(seg, snake[i - 1]);
+            const toNext = wrappedDelta(seg, snake[i + 1]);
+            drawSnakeBody(seg.x, seg.y, toPrev, toNext, isBulge, i % 2 === 0, ink);
+          }
+        }
+      }
+
+      function drawSnakeHead(x, y, d, mouthOpen, ink) {
+        // Base 5x5 head oriented to the right, then rotated/flipped by direction
+        const closedRight = [
+          ".....",
+          "####.",
+          "##.##",
+          "#####",
+          "....."
+        ];
+        const openRight = [
+          "...##",
+          "####.",
+          "##...",
+          "####.",
+          "...##"
+        ];
+        const pattern = mouthOpen ? openRight : closedRight;
+        drawOriented5x5(x, y, pattern, d, ink);
+      }
+
+      function drawSnakeTail(x, y, toward, ink) {
+        // Tapered tail pointing toward the body (right = body is to the right)
+        const tailRight = [
+          ".....",
+          "..###",
+          "#####",
+          "..###",
+          "....."
+        ];
+        drawOriented5x5(x, y, tailRight, toward, ink);
+      }
+
+      function drawOriented5x5(cellX, cellY, rows5, d, ink) {
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (rows5[r][c] !== "#") continue;
+            let tc = c;
+            let tr = r;
+            if (d.x === -1) {       // Left
+              tc = 4 - c;
+              tr = r;
+            } else if (d.y === -1) { // Up
+              tc = r;
+              tr = 4 - c;
+            } else if (d.y === 1) {  // Down
+              tc = 4 - r;
+              tr = c;
+            }
+            drawDot(cellX, cellY, tc, tr, ink);
+          }
+        }
+      }
+
+      function drawSnakeBody(cellX, cellY, toPrev, toNext, isBulge, alt, ink) {
+        // Core 3x3 body block (Nokia Xenzia style with classic tiny internal pixel detail)
+        for (let r = 1; r <= 3; r++) {
+          for (let c = 1; c <= 3; c++) {
+            // Subtle alternating Nokia scale dot inside body
+            if (!isBulge && r === 2 && c === 2 && alt) continue;
+            drawDot(cellX, cellY, c, r, ink);
+          }
+        }
+
+        // Bulge when digesting food (classic Nokia full-belly ring!)
+        if (isBulge) {
+          drawDot(cellX, cellY, 2, 0, ink);
+          drawDot(cellX, cellY, 2, 4, ink);
+          drawDot(cellX, cellY, 0, 2, ink);
+          drawDot(cellX, cellY, 4, 2, ink);
+          drawDot(cellX, cellY, 1, 0, ink);
+          drawDot(cellX, cellY, 3, 0, ink);
+          drawDot(cellX, cellY, 1, 4, ink);
+          drawDot(cellX, cellY, 3, 4, ink);
+        }
+
+        // Connect seamlessly to neighboring segments
+        const connect = (vec) => {
+          if (vec.x === 1)  { drawDot(cellX, cellY, 4, 1, ink); drawDot(cellX, cellY, 4, 2, ink); drawDot(cellX, cellY, 4, 3, ink); }
+          if (vec.x === -1) { drawDot(cellX, cellY, 0, 1, ink); drawDot(cellX, cellY, 0, 2, ink); drawDot(cellX, cellY, 0, 3, ink); }
+          if (vec.y === 1)  { drawDot(cellX, cellY, 1, 4, ink); drawDot(cellX, cellY, 2, 4, ink); drawDot(cellX, cellY, 3, 4, ink); }
+          if (vec.y === -1) { drawDot(cellX, cellY, 1, 0, ink); drawDot(cellX, cellY, 2, 0, ink); drawDot(cellX, cellY, 3, 0, ink); }
+        };
+        connect(toPrev);
+        connect(toNext);
+      }
+
+      // ================================================================
+      // MAIN ANIMATION LOOP
+      // ================================================================
+      function loop(now) {
+        if (state === "playing") {
+          const interval = SPEED_MS[save.level - 1] || 128;
+          if (now - lastTickTime >= interval) {
+            lastTickTime = now;
+            tick();
+          } else if (bonusFood && bonusTicksLeft <= 6) {
+            // Re-render smoothly when bonus food is blinking near timeout
+            drawGame();
+          }
+        }
+        requestAnimationFrame(loop);
+      }
+
+      // ================================================================
+      // UNIFIED PHONE INPUT ACTIONS
+      // ================================================================
+      function handleUp() {
+        if (state === "menu") {
+          const len = getMenuItems().length;
+          menuIndex = (menuIndex - 1 + len) % len;
+          sfx.click();
+          renderMenu();
+        } else if (state === "playing") {
+          queueDirection(0, -1);
+        }
+      }
+
+      function handleDown() {
+        if (state === "menu") {
+          const len = getMenuItems().length;
+          menuIndex = (menuIndex + 1) % len;
+          sfx.click();
+          renderMenu();
+        } else if (state === "playing") {
+          queueDirection(0, 1);
+        }
+      }
+
+      function handleLeft() {
+        if (state === "menu") {
+          const item = getMenuItems()[menuIndex];
+          if (item && (item.id === "mode" || item.id === "level" || item.id === "sound" || item.id === "theme")) {
+            activateMenuItem(-1);
+          }
+        } else if (state === "playing") {
+          queueDirection(-1, 0);
+        }
+      }
+
+      function handleRight() {
+        if (state === "menu") {
+          const item = getMenuItems()[menuIndex];
+          if (item && (item.id === "mode" || item.id === "level" || item.id === "sound" || item.id === "theme")) {
+            activateMenuItem(1);
+          }
+        } else if (state === "playing") {
+          queueDirection(1, 0);
+        }
+      }
+
+      function handleOkOrLeftSoft() {
+        if (state === "menu") {
+          activateMenuItem(1);
+        } else if (state === "playing") {
+          state = "paused";
+          sfx.click();
+          updateHUDAndOverlays();
+        } else if (state === "paused") {
+          state = "playing";
+          lastTickTime = performance.now();
+          sfx.select();
+          updateHUDAndOverlays();
+        } else if (state === "gameover") {
+          startNewGame();
+        } else if (state === "highscore") {
+          // Reset high scores
+          save.highScores = { classic: 0, box: 0, rails: 0, maze: 0 };
+          persistSave();
+          sfx.click();
+          renderHighScores();
+        }
+      }
+
+      function handleBackOrRightSoft() {
+        if (state === "menu") {
+          toggleTheme();
+        } else if (state === "highscore" || state === "paused" || state === "gameover" || state === "playing") {
+          clearTimeout(deathTimer);
+          state = "menu";
+          sfx.click();
+          updateHUDAndOverlays();
+        }
+      }
+
+      function handlePauseKey() {
+        if (state === "playing") {
+          state = "paused";
+          sfx.click();
+          updateHUDAndOverlays();
+        } else if (state === "paused") {
+          state = "playing";
+          lastTickTime = performance.now();
+          sfx.select();
+          updateHUDAndOverlays();
+        }
+      }
+
+      // Visual press feedback on physical Nokia buttons when using keyboard
+      function flashButton(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add("pressed");
+        clearTimeout(el._flashT);
+        el._flashT = setTimeout(() => el.classList.remove("pressed"), 110);
+      }
+
+      // ================================================================
+      // BUTTON & KEYBOARD WIRING
+      // ================================================================
+      function bindPress(id, fn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          fn();
+        });
+      }
+
+      bindPress("btnUp", handleUp);
+      bindPress("btnDown", handleDown);
+      bindPress("btnLeft", handleLeft);
+      bindPress("btnRight", handleRight);
+      bindPress("btnOk", handleOkOrLeftSoft);
+      bindPress("btnSoftLeft", handleOkOrLeftSoft);
+      bindPress("btnSoftRight", handleBackOrRightSoft);
+      bindPress("btnCall", () => {
+        if (state === "menu" || state === "gameover") startNewGame();
+        else if (state === "paused") handlePauseKey();
+      });
+      bindPress("btnEnd", () => {
+        if (state !== "menu") {
+          clearTimeout(deathTimer);
+          state = "menu";
+          sfx.click();
+          updateHUDAndOverlays();
+        }
+      });
+
+      // T9 keypad buttons
+      bindPress("key2", handleUp);
+      bindPress("key8", handleDown);
+      bindPress("key4", handleLeft);
+      bindPress("key6", handleRight);
+      bindPress("key5", handleOkOrLeftSoft);
+      bindPress("keyStar", toggleTheme);
+      bindPress("keyZero", toggleSound);
+      bindPress("keyHash", handlePauseKey);
+
+      // Other decorative T9 keys still give a nostalgic Nokia click!
+      document.querySelectorAll(".num-key").forEach(btn => {
+        const num = btn.dataset.num;
+        if (["1", "3", "7", "9"].includes(num)) {
+          btn.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            sfx.click();
+          });
+        }
+      });
+
+      // Soft-key labels inside LCD are also clickable
+      softLeftLabel.addEventListener("click", handleOkOrLeftSoft);
+      softRightLabel.addEventListener("click", handleBackOrRightSoft);
+
+      // Side guide quick buttons
+      quickBacklight.addEventListener("click", toggleTheme);
+      quickSound.addEventListener("click", toggleSound);
+
+      // Keyboard controls
+      window.addEventListener("keydown", (e) => {
+        const key = e.key;
+        const lower = key.toLowerCase();
+
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(key)) {
+          e.preventDefault();
+        }
+
+        if (key === "ArrowUp" || lower === "w") {
+          flashButton("btnUp");
+          handleUp();
+        } else if (key === "2") {
+          flashButton("key2");
+          handleUp();
+        } else if (key === "ArrowDown" || lower === "s") {
+          flashButton("btnDown");
+          handleDown();
+        } else if (key === "8") {
+          flashButton("key8");
+          handleDown();
+        } else if (key === "ArrowLeft" || lower === "a") {
+          flashButton("btnLeft");
+          handleLeft();
+        } else if (key === "4") {
+          flashButton("key4");
+          handleLeft();
+        } else if (key === "ArrowRight" || lower === "d") {
+          flashButton("btnRight");
+          handleRight();
+        } else if (key === "6") {
+          flashButton("key6");
+          handleRight();
+        } else if (key === "Enter" || key === " ") {
+          flashButton("btnOk");
+          handleOkOrLeftSoft();
+        } else if (key === "5") {
+          flashButton("key5");
+          handleOkOrLeftSoft();
+        } else if (key === "Escape" || key === "Backspace") {
+          flashButton("btnEnd");
+          if (state !== "menu") {
+            clearTimeout(deathTimer);
+            state = "menu";
+            sfx.click();
+            updateHUDAndOverlays();
+          }
+        } else if (lower === "p" || key === "#") {
+          flashButton("keyHash");
+          handlePauseKey();
+        } else if (lower === "l" || key === "*") {
+          flashButton("keyStar");
+          toggleTheme();
+        } else if (lower === "m" || key === "0") {
+          flashButton("keyZero");
+          toggleSound();
+        }
+      });
+
+      // ================================================================
+      // INIT
+      // ================================================================
+      applyTheme();
+      applySoundUI();
+      updateHUDAndOverlays();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
