@@ -927,7 +927,7 @@
       <div class="guide-section">
         <h2>Mẹo chơi</h2>
         <p class="subtitle" style="margin-bottom:0;">
-          Mỗi khi ăn <strong>5 mồi thường</strong>, một <strong>con mồi lớn</strong> sẽ xuất hiện trong thời gian ngắn. Ăn càng nhanh điểm thưởng càng cao!
+          Mỗi khi ăn <strong>5 mồi thường</strong>, một <strong>trái tim thưởng ♥</strong> sẽ xuất hiện nhấp nháy trong thời gian ngắn. Ăn càng nhanh điểm thưởng càng cao!
         </p>
       </div>
 
@@ -1400,12 +1400,14 @@
       function spawnBonusFood() {
         const free = getFreeCells(false);
         if (free.length === 0) return;
-        const types = ["bug", "mouse", "frog", "spider"];
-        const chosen = free[Math.floor(Math.random() * free.length)];
+        // Prefer inner cells so the 30%-larger heart never clips the border
+        const inner = free.filter(c => c.x >= 1 && c.x <= COLS - 2 && c.y >= 1 && c.y <= ROWS - 2);
+        const pool = inner.length > 0 ? inner : free;
+        const chosen = pool[Math.floor(Math.random() * pool.length)];
         bonusFood = {
           x: chosen.x,
           y: chosen.y,
-          kind: types[Math.floor(Math.random() * types.length)]
+          kind: "heart"
         };
         bonusMaxTicks = Math.max(22, 34 - save.level);
         bonusTicksLeft = bonusMaxTicks;
@@ -1419,7 +1421,7 @@
           softCenterLabel.style.display = "none";
           const pct = Math.max(0, (bonusTicksLeft / bonusMaxTicks) * 100);
           bonusBar.style.width = `${pct}%`;
-          bonusIcon.textContent = bonusFood.kind === "mouse" ? "♦" : bonusFood.kind === "frog" ? "♣" : "★";
+          bonusIcon.textContent = "♥";
         } else {
           bonusHud.classList.remove("active");
           softCenterLabel.style.display = "";
@@ -1615,11 +1617,66 @@
         return { x: dx, y: dy };
       }
 
+      function drawBonusHeart(cellX, cellY, color) {
+        // 7x6 Nokia dot-matrix heart at 2px/dot = 14x12 px (~30% larger than 10x10 px cell)
+        const heartSprite = [
+          ".##.##.",
+          "#######",
+          "#######",
+          ".#####.",
+          "..###..",
+          "...#..."
+        ];
+        const cols = heartSprite[0].length;
+        const rows = heartSprite.length;
+        const w = cols * DOT;
+        const h = rows * DOT;
+        const rawX = Math.round(OFFSET_X + cellX * CELL + (CELL - w) / 2);
+        const rawY = Math.round(OFFSET_Y + cellY * CELL + (CELL - h) / 2);
+        const startX = Math.max(2, Math.min(canvas.width - w - 2, rawX));
+        const startY = Math.max(2, Math.min(canvas.height - h - 2, rawY));
+
+        ctx.fillStyle = color;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            if (heartSprite[r][c] === "#") {
+              ctx.fillRect(startX + c * DOT, startY + r * DOT, DOT, DOT);
+            }
+          }
+        }
+      }
+
+      function isBonusHiddenNow() {
+        if (!bonusFood) return false;
+        const now = performance.now();
+        if (bonusTicksLeft <= 6) {
+          return Math.floor(now / 110) % 2 === 0;
+        }
+        return Math.floor(now / 160) % 4 === 0;
+      }
+
       function drawGame() {
         const { ink, off } = getLCDColors();
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         const mode = MODES[save.modeIndex];
+
+        // Faint embossed watermark "BOM THÚI" on playfield while the heart bonus is active
+        if (bonusFood) {
+          ctx.save();
+          ctx.font = '900 27px "Segoe UI", Tahoma, Arial, sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const cx = canvas.width / 2;
+          const cy = canvas.height / 2 + 1;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+          ctx.fillText("BOM THÚI", cx + 1, cy + 1);
+          ctx.fillStyle = save.lcdTheme === "ice"
+            ? "rgba(19, 31, 38, 0.16)"
+            : "rgba(27, 40, 20, 0.17)";
+          ctx.fillText("BOM THÚI", cx, cy);
+          ctx.restore();
+        }
 
         // Outer border for Box mode, subtle dotted border for Open modes
         if (mode.id === "box") {
@@ -1657,42 +1714,9 @@
           drawSprite5x5(food.x, food.y, foodSprite, ink);
         }
 
-        // Draw bonus critter food (blinks slightly when time is almost up)
-        if (bonusFood) {
-          const blinkHide = bonusTicksLeft <= 6 && (Math.floor(performance.now() / 120) % 2 === 0);
-          if (!blinkHide) {
-            const sprites = {
-              bug: [
-                "#...#",
-                ".###.",
-                "#####",
-                ".###.",
-                "#.#.#"
-              ],
-              mouse: [
-                ".#.#.",
-                ".###.",
-                "#####",
-                ".###.",
-                "..#.."
-              ],
-              frog: [
-                "#...#",
-                "#####",
-                ".###.",
-                "#####",
-                "#...#"
-              ],
-              spider: [
-                "#.#.#",
-                ".###.",
-                "#####",
-                ".###.",
-                "#...#"
-              ]
-            };
-            drawSprite5x5(bonusFood.x, bonusFood.y, sprites[bonusFood.kind] || sprites.bug, ink);
-          }
+        // Draw blinking bonus heart (30% larger than regular food)
+        if (bonusFood && !isBonusHiddenNow()) {
+          drawBonusHeart(bonusFood.x, bonusFood.y, ink);
         }
 
         // Draw snake
@@ -1819,15 +1843,20 @@
       // ================================================================
       // MAIN ANIMATION LOOP
       // ================================================================
+      let lastBonusBlinkState = false;
+
       function loop(now) {
         if (state === "playing") {
           const interval = SPEED_MS[save.level - 1] || 128;
           if (now - lastTickTime >= interval) {
             lastTickTime = now;
             tick();
-          } else if (bonusFood && bonusTicksLeft <= 6) {
-            // Re-render smoothly when bonus food is blinking near timeout
-            drawGame();
+          } else if (bonusFood) {
+            const hidden = isBonusHiddenNow();
+            if (hidden !== lastBonusBlinkState) {
+              lastBonusBlinkState = hidden;
+              drawGame();
+            }
           }
         }
         requestAnimationFrame(loop);
